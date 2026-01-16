@@ -3,8 +3,8 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ibkr-mcp-server"
-dynamic = ["version"]
+name = "iflow-mcp_arjundivecha_ibkr-mcp-server"
+version = "1.0.0"
 description = "Interactive Brokers MCP Server for Claude Desktop/Code"
 readme = "README.md"
 license = "MIT"
@@ -50,10 +50,11 @@ Issues = "https://github.com/arjundivecha/ibkr-mcp-server/issues"
 Changelog = "https://github.com/arjundivecha/ibkr-mcp-server/blob/main/CHANGELOG.md"
 
 [project.scripts]
-ibkr-mcp-server = "ibkr_mcp_server.main:cli"
 
-[tool.hatch.version]
-source = "vcs"
+[tool.hatch.build.targets.wheel]
+packages = ["ibkr_mcp_server"]
+iflow-mcp-arjundivecha-ibkr-mcp-server = "ibkr_mcp_server.main:cli"
+
 
 [tool.black]
 line-length = 88
